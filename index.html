@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>サノ・ポケ旅 | ポケモンGOで歩く、田舎町・佐野</title>
+<meta name="description" content="栃木県佐野市をポケモンGOで歩く地域活性プロジェクト「サノ・ポケ旅」。佐野ラーメン、厄除け大師、清流、アウトレット。歩いて、集めて、佐野を好きになる。" />
+<meta property="og:title" content="サノ・ポケ旅 | ポケモンGOで歩く、田舎町・佐野" />
+<meta property="og:description" content="歩いて、集めて、佐野を好きになる。ポケモンGOで巡る田舎町・佐野の地域活性プロジェクト。" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green-900:#1d3a2c;
+    --green-800:#234734;
+    --green-700:#2f5d44;
+    --green-600:#3a6e51;
+    --green-500:#4f8366;
+    --beige:#efe6d2;
+    --beige-2:#e6d9bd;
+    --cream:#faf6ec;
+    --paper:#f6efe0;
+    --brown:#5a4632;
+    --gold:#c9912f;
+    --gold-light:#e0b65a;
+    --poke-blue:#2b7fd6;
+    --poke-blue-d:#1f63a8;
+    --poke-red:#d24b3a;
+    --ink:#2b2a22;
+    --ink-soft:#5a574c;
+    --line:rgba(45,60,48,.14);
+    --shadow:0 18px 50px -22px rgba(29,58,44,.55);
+    --mincho:"Shippori Mincho",serif;
+    --gothic:"Zen Kaku Gothic New",-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--gothic);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.85;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .mincho{font-family:var(--mincho)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:var(--mincho);
+    letter-spacing:.42em;
+    font-size:.72rem;
+    color:var(--gold);
+    text-transform:uppercase;
+    display:inline-block;
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  .sec-title{
+    font-family:var(--mincho);
+    font-weight:700;
+    font-size:clamp(1.7rem,4.4vw,2.7rem);
+    line-height:1.4;
+    letter-spacing:.04em;
+    color:var(--green-900);
+  }
+  .sec-title .accent{color:var(--gold);}
+  .lead{color:var(--ink-soft);max-width:640px;margin:18px auto 0;font-size:1.02rem}
+
+  /* ===== Header ===== */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 30px;
+    transition:.4s ease;
+  }
+  header.site::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:rgba(250,246,236,.0);
+    backdrop-filter:blur(0px);
+    border-bottom:1px solid transparent;
+    transition:.4s ease;
+  }
+  header.site.scrolled::before{
+    background:rgba(250,246,236,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 6px 24px -18px rgba(0,0,0,.4);
+  }
+  .brand{display:flex;align-items:center;gap:11px;color:#fff;transition:color .4s}
+  header.site.scrolled .brand{color:var(--green-900)}
+  .brand .mark{width:42px;height:42px;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+  .brand .txt b{font-family:var(--mincho);font-size:1.18rem;font-weight:700;letter-spacing:.06em;display:block;line-height:1.1}
+  .brand .txt span{font-size:.6rem;letter-spacing:.34em;opacity:.85}
+  nav.main{display:flex;align-items:center;gap:30px}
+  nav.main a{
+    color:#fff;font-size:.86rem;letter-spacing:.08em;position:relative;transition:color .4s;
+    font-weight:500;
+  }
+  header.site.scrolled nav.main a{color:var(--green-800)}
+  nav.main a:not(.btn)::after{
+    content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:.3s;
+  }
+  nav.main a:not(.btn):hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--poke-red);color:#fff !important;
+    padding:11px 22px;border-radius:40px;font-weight:700;font-size:.84rem;letter-spacing:.06em;
+    box-shadow:0 10px 24px -10px rgba(210,75,58,.7);
+    transition:.25s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(210,75,58,.8)}
+  .btn.ghost{background:transparent;border:1.5px solid currentColor;color:#fff !important;box-shadow:none}
+  header.site.scrolled .btn.ghost{color:var(--green-800) !important}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;flex-direction:column;justify-content:center;gap:5px}
+  .nav-toggle span{display:block;height:2px;background:#fff;border-radius:2px;transition:.3s}
+  header.site.scrolled .nav-toggle span{background:var(--green-900)}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+  .hero .scene{position:absolute;inset:0;z-index:0}
+  .hero .scene svg{width:100%;height:100%;object-fit:cover}
+  .hero .veil{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(20,40,30,.45) 0%,rgba(20,40,30,.05) 35%,rgba(20,40,30,.15) 60%,rgba(15,30,22,.82) 100%);}
+  .hero .inner{position:relative;z-index:2;width:100%;padding-bottom:9vh}
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    backdrop-filter:blur(4px);
+    padding:7px 16px;border-radius:40px;font-size:.74rem;letter-spacing:.18em;margin-bottom:26px;
+  }
+  .hero .badge .dot{width:8px;height:8px;border-radius:50%;background:#7be0a0;box-shadow:0 0 0 4px rgba(123,224,160,.3);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(123,224,160,.3)}50%{box-shadow:0 0 0 9px rgba(123,224,160,0)}}
+  .hero h1{
+    font-family:var(--mincho);font-weight:800;
+    font-size:clamp(2.4rem,7vw,5rem);line-height:1.28;letter-spacing:.03em;
+    text-shadow:0 4px 30px rgba(0,0,0,.4);
+  }
+  .hero h1 .y{color:var(--gold-light)}
+  .hero p.sub{margin-top:22px;font-size:clamp(1rem,2.2vw,1.22rem);max-width:560px;text-shadow:0 2px 14px rgba(0,0,0,.5);font-weight:500}
+  .hero .cta-row{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.62rem;letter-spacing:.3em;opacity:.85}
+  .scroll-cue .bar{width:1px;height:46px;background:linear-gradient(#fff,transparent);animation:drop 1.8s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ===== Declaration ===== */
+  .declare{background:var(--green-900);color:var(--cream);padding:clamp(70px,11vw,128px) 0;position:relative;overflow:hidden;text-align:center}
+  .declare::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 18% 22%,rgba(201,145,47,.16),transparent 42%),
+    radial-gradient(circle at 82% 78%,rgba(43,127,214,.16),transparent 42%);}
+  .declare .wrap{position:relative}
+  .declare .eyebrow{color:var(--gold-light)}
+  .declare h2{font-family:var(--mincho);font-weight:700;font-size:clamp(1.6rem,4.6vw,2.9rem);line-height:1.7;letter-spacing:.06em}
+  .declare h2 .u{background:linear-gradient(transparent 64%,rgba(201,145,47,.5) 64%)}
+  .declare p{margin:28px auto 0;max-width:660px;color:rgba(250,246,236,.78);font-size:1.02rem}
+
+  /* ===== Section base ===== */
+  section{position:relative}
+  .pad{padding:clamp(72px,10vw,124px) 0}
+  .center{text-align:center}
+
+  /* ===== 6 Icon nav (たのしむ) ===== */
+  .enjoy{background:var(--paper)}
+  .enjoy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:54px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--cream);box-shadow:var(--shadow)}
+  .enjoy-card{padding:42px 26px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.3s;cursor:default;position:relative}
+  .enjoy-grid .enjoy-card:nth-child(3n){border-right:none}
+  .enjoy-grid .enjoy-card:nth-child(n+4){}
+  .enjoy-card:hover{background:#fff;transform:translateY(-3px)}
+  .enjoy-card .ico{width:64px;height:64px;margin:0 auto 18px;color:var(--green-700);transition:.3s}
+  .enjoy-card:hover .ico{color:var(--gold);transform:scale(1.08)}
+  .enjoy-card h3{font-family:var(--mincho);font-size:1.32rem;color:var(--green-900);letter-spacing:.06em;margin-bottom:6px}
+  .enjoy-card .en{font-size:.62rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:12px}
+  .enjoy-card p{font-size:.88rem;color:var(--ink-soft);line-height:1.7}
+
+  /* ===== Stats / why ===== */
+  .why{background:var(--cream)}
+  .why-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;margin-top:20px}
+  .why-copy .eyebrow{margin-bottom:16px}
+  .why-copy h2{margin-bottom:22px}
+  .why-copy p{color:var(--ink-soft);margin-bottom:16px}
+  .why-copy .src{font-size:.74rem;color:#9a9486;margin-top:8px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .stat{
+    background:linear-gradient(160deg,#fff,var(--paper));
+    border:1px solid var(--line);border-radius:16px;padding:30px 24px;position:relative;overflow:hidden;
+    box-shadow:0 14px 36px -26px rgba(29,58,44,.6);
+  }
+  .stat::before{content:"";position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;background:rgba(201,145,47,.1)}
+  .stat .num{font-family:var(--mincho);font-weight:800;font-size:2.5rem;line-height:1;color:var(--green-800)}
+  .stat .num small{font-size:1rem;font-weight:600}
+  .stat .lbl{font-size:.82rem;color:var(--ink-soft);margin-top:10px}
+  .stat .place{font-size:.66rem;color:var(--gold);letter-spacing:.12em;margin-top:6px}
+
+  /* ===== Course / 周遊 ===== */
+  .course{background:var(--green-900);color:var(--cream);overflow:hidden}
+  .course .eyebrow{color:var(--gold-light)}
+  .course .sec-title{color:#fff}
+  .route{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+  .route::before{content:"";position:absolute;top:46px;left:8%;right:8%;height:2px;background:repeating-linear-gradient(90deg,rgba(224,182,90,.6) 0 10px,transparent 10px 20px);z-index:0}
+  .stop{position:relative;z-index:1;text-align:center}
+  .stop .pin{
+    width:92px;height:92px;margin:0 auto 20px;border-radius:50%;
+    background:linear-gradient(150deg,var(--green-600),var(--green-800));
+    border:2px solid rgba(224,182,90,.5);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    box-shadow:0 16px 34px -16px rgba(0,0,0,.6);
+  }
+  .stop .pin svg{width:46px;height:46px;color:var(--gold-light)}
+  .stop .pin .no{position:absolute;top:-8px;left:-8px;width:30px;height:30px;border-radius:50%;background:var(--poke-red);color:#fff;font-family:var(--mincho);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  .stop h4{font-family:var(--mincho);font-size:1.2rem;letter-spacing:.04em;margin-bottom:6px}
+  .stop .time{font-size:.66rem;letter-spacing:.2em;color:var(--gold-light);margin-bottom:10px}
+  .stop p{font-size:.85rem;color:rgba(250,246,236,.74);line-height:1.7}
+
+  /* ===== Events / News ===== */
+  .events{background:var(--paper)}
+  .news-list{margin-top:48px;border-top:1px solid var(--line)}
+  .news-item{display:grid;grid-template-columns:130px 110px 1fr auto;gap:22px;align-items:center;padding:22px 8px;border-bottom:1px solid var(--line);transition:.25s}
+  .news-item:hover{background:#fff;padding-left:18px}
+  .news-item .date{font-family:var(--mincho);color:var(--ink-soft);font-size:.9rem;letter-spacing:.05em}
+  .tag{font-size:.66rem;letter-spacing:.12em;padding:5px 12px;border-radius:30px;text-align:center;font-weight:700}
+  .tag.event{background:rgba(210,75,58,.12);color:var(--poke-red)}
+  .tag.info{background:rgba(43,127,214,.12);color:var(--poke-blue-d)}
+  .tag.camp{background:rgba(201,145,47,.16);color:var(--gold)}
+  .news-item h4{font-size:.98rem;font-weight:500;color:var(--ink)}
+  .news-item .arrow{color:var(--gold);font-size:1.1rem;opacity:0;transition:.25s}
+  .news-item:hover .arrow{opacity:1;transform:translateX(4px)}
+
+  /* ===== Gourmet ===== */
+  .gourmet{background:var(--cream)}
+  .g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
+  .g-card{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 16px 40px -28px rgba(29,58,44,.5);transition:.3s}
+  .g-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(29,58,44,.6)}
+  .g-card .ph{height:188px;position:relative;overflow:hidden}
+  .g-card .ph svg{width:100%;height:100%}
+  .g-card .body{padding:24px}
+  .g-card .pk{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.92);color:var(--green-800);font-size:.66rem;font-weight:700;letter-spacing:.06em;padding:6px 12px;border-radius:30px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 14px -6px rgba(0,0,0,.3)}
+  .g-card .pk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--poke-blue)}
+  .g-card h4{font-family:var(--mincho);font-size:1.3rem;color:var(--green-900);margin-bottom:8px;letter-spacing:.04em}
+  .g-card p{font-size:.88rem;color:var(--ink-soft)}
+
+  /* ===== Gallery ===== */
+  .gallery{background:var(--green-900)}
+  .gallery .eyebrow{color:var(--gold-light)}
+  .gallery .sec-title{color:#fff}
+  .gallery .lead{color:rgba(250,246,236,.72)}
+  .ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+  .ig{aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
+  .ig svg{width:100%;height:100%}
+  .ig .ov{position:absolute;inset:0;background:rgba(29,58,44,.0);display:flex;align-items:flex-end;padding:14px;transition:.3s}
+  .ig:hover .ov{background:rgba(29,58,44,.55)}
+  .ig .ov span{color:#fff;font-size:.78rem;opacity:0;transition:.3s;font-weight:500}
+  .ig:hover .ov span{opacity:1}
+
+  /* ===== Access ===== */
+  .access{background:var(--paper)}
+  .access-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:50px;align-items:stretch}
+  .access-info{display:flex;flex-direction:column;gap:18px}
+  .ainfo{display:flex;gap:18px;align-items:flex-start;padding:22px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .ainfo .ai-ico{width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:var(--green-700);color:#fff;display:flex;align-items:center;justify-content:center}
+  .ainfo .ai-ico svg{width:24px;height:24px}
+  .ainfo h4{font-family:var(--mincho);color:var(--green-900);font-size:1.06rem;margin-bottom:4px}
+  .ainfo p{font-size:.9rem;color:var(--ink-soft)}
+  .map-ph{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:#dfe6dd;position:relative}
+  .map-ph svg{width:100%;height:100%}
+
+  /* ===== Final CTA ===== */
+  .final{position:relative;color:#fff;text-align:center;overflow:hidden;padding:clamp(80px,13vw,150px) 0}
+  .final .scene{position:absolute;inset:0;z-index:0}
+  .final .scene svg{width:100%;height:100%}
+  .final .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,45,32,.78),rgba(15,32,22,.9));z-index:1}
+  .final .wrap{position:relative;z-index:2}
+  .final h2{font-family:var(--mincho);font-weight:800;font-size:clamp(1.9rem,5.2vw,3.3rem);line-height:1.45;letter-spacing:.04em}
+  .final h2 .y{color:var(--gold-light)}
+  .final p{margin:22px auto 0;max-width:560px;color:rgba(255,255,255,.82)}
+  .final .cta-row{margin-top:40px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn.big{padding:16px 34px;font-size:.96rem}
+  .btn.gold{background:var(--gold);box-shadow:0 12px 28px -10px rgba(201,145,47,.7)}
+  .btn.gold:hover{box-shadow:0 18px 34px -12px rgba(201,145,47,.8)}
+
+  /* ===== Footer ===== */
+  footer.site{background:#16271e;color:rgba(250,246,236,.7);padding:64px 0 30px}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand .brand{color:#fff;margin-bottom:18px}
+  .foot-brand p{font-size:.85rem;line-height:1.8;max-width:300px}
+  .foot-col h5{font-family:var(--mincho);color:#fff;font-size:1rem;margin-bottom:16px;letter-spacing:.06em}
+  .foot-col a{display:block;font-size:.86rem;margin-bottom:10px;transition:.2s}
+  .foot-col a:hover{color:var(--gold-light);padding-left:4px}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:.74rem;flex-wrap:wrap;gap:12px}
+  .foot-note{font-size:.66rem;color:rgba(255,255,255,.4);margin-top:14px;line-height:1.7;max-width:760px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:.9s cubic-bezier(.16,.84,.44,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+  .reveal.d4{transition-delay:.4s}.reveal.d5{transition-delay:.5s}
+
+  /* ===== Responsive ===== */
+  @media(max-width:980px){
+    .why-grid{grid-template-columns:1fr;gap:40px}
+    .route{grid-template-columns:1fr 1fr;gap:36px}
+    .route::before{display:none}
+    .g-grid{grid-template-columns:1fr 1fr}
+    .ig-grid{grid-template-columns:repeat(3,1fr)}
+    .access-grid{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr 1fr;gap:30px}
+  }
+  @media(max-width:720px){
+    nav.main{
+      position:fixed;top:0;right:0;height:100svh;width:min(78vw,320px);
+      background:var(--green-900);flex-direction:column;justify-content:center;gap:30px;
+      transform:translateX(100%);transition:.4s cubic-bezier(.4,0,.2,1);z-index:99;padding:40px;
+    }
+    nav.main.open{transform:translateX(0)}
+    nav.main a{color:#fff !important;font-size:1.05rem}
+    header.site.scrolled nav.main a{color:#fff !important}
+    .nav-toggle{display:flex;z-index:101}
+    .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:#fff}
+    .nav-toggle.open span:nth-child(2){opacity:0}
+    .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:#fff}
+    header.site.scrolled .nav-toggle.open span{background:#fff}
+    .enjoy-grid{grid-template-columns:1fr 1fr}
+    .enjoy-grid .enjoy-card:nth-child(3n){border-right:1px solid var(--line)}
+    .enjoy-grid .enjoy-card:nth-child(2n){border-right:none}
+    .stats{grid-template-columns:1fr}
+    .g-grid{grid-template-columns:1fr}
+    .ig-grid{grid-template-columns:repeat(2,1fr)}
+    .news-item{grid-template-columns:1fr;gap:6px;padding:18px 8px}
+    .news-item .arrow{display:none}
+    .foot-top{grid-template-columns:1fr}
+    .hero .cta-row .btn{flex:1}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site" id="header">
+  <a href="#top" class="brand" aria-label="サノ・ポケ旅 トップ">
+    <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" fill="#faf6ec" stroke="#1d3a2c" stroke-width="3"/>
+      <path d="M3 32h58" stroke="#1d3a2c" stroke-width="3"/>
+      <path d="M3 32a29 29 0 0 1 58 0H3z" fill="#d24b3a"/>
+      <circle cx="32" cy="32" r="9" fill="#faf6ec" stroke="#1d3a2c" stroke-width="3"/>
+      <circle cx="32" cy="32" r="3.4" fill="#1d3a2c"/>
+      <path d="M14 20c4 2 7 2 11 0M39 20c4 2 7 2 11 0" stroke="#1d3a2c" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <span class="txt"><b>サノ・ポケ旅</b><span>SANO POKÉ TABI</span></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  <nav class="main" id="navMain">
+    <a href="#about">プロジェクトとは</a>
+    <a href="#course">ポケ旅コース</a>
+    <a href="#events">お知らせ</a>
+    <a href="#gourmet">グルメ＆店</a>
+    <a href="#access">アクセス</a>
+    <a href="#join" class="btn ghost">参加する</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bcd9e6"/>
+          <stop offset="40%" stop-color="#e7d9b8"/>
+          <stop offset="75%" stop-color="#f0d8a8"/>
+          <stop offset="100%" stop-color="#e8c187"/>
+        </linearGradient>
+        <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7a6a"/><stop offset="1" stop-color="#3f5a4c"/></linearGradient>
+        <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41604f"/><stop offset="1" stop-color="#27412f"/></linearGradient>
+        <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4636"/><stop offset="1" stop-color="#192d20"/></linearGradient>
+        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4d6"/><stop offset="60%" stop-color="#ffe6a8"/><stop offset="100%" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sky)"/>
+      <circle cx="1080" cy="250" r="180" fill="url(#sun)"/>
+      <circle cx="1080" cy="250" r="74" fill="#fff3d0"/>
+      <!-- far mountains -->
+      <path d="M0 430 L180 330 L340 420 L520 300 L700 410 L880 320 L1080 420 L1260 340 L1440 430 V900 H0Z" fill="url(#m1)" opacity=".55"/>
+      <path d="M0 500 L220 400 L420 490 L640 380 L860 480 L1080 390 L1280 480 L1440 410 V900 H0Z" fill="url(#m2)" opacity=".8"/>
+      <!-- terraced foreground hills -->
+      <path d="M0 620 L260 540 L520 600 L760 520 L1020 590 L1280 530 L1440 590 V900 H0Z" fill="url(#m3)"/>
+      <path d="M0 720 Q360 660 720 710 T1440 700 V900 H0Z" fill="#16281d"/>
+      <!-- rice terrace lines -->
+      <g stroke="#6f8f78" stroke-width="1.4" opacity=".25">
+        <path d="M0 760 Q360 712 720 758 T1440 748" fill="none"/>
+        <path d="M0 800 Q360 758 720 798 T1440 790" fill="none"/>
+        <path d="M0 845 Q360 805 720 842 T1440 836" fill="none"/>
+      </g>
+      <!-- floating creature silhouettes -->
+      <g opacity=".5" fill="#1d3a2c">
+        <circle cx="300" cy="250" r="14"/><circle cx="300" cy="250" r="14" fill="none" stroke="#1d3a2c" stroke-width="2"/>
+        <path d="M286 250h28" stroke="#fff" stroke-width="2"/><circle cx="300" cy="250" r="4" fill="#fff"/>
+      </g>
+      <g opacity=".4" fill="#1d3a2c">
+        <circle cx="560" cy="190" r="10"/><path d="M550 190h20" stroke="#fff" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="veil"></div>
+  <div class="inner">
+    <div class="wrap">
+      <span class="badge reveal in"><span class="dot"></span>栃木県佐野市 × Pokémon GO 地域活性プロジェクト</span>
+      <h1 class="reveal in">ポケモンと歩けば、<br><span class="y">田舎町</span>はもっと面白い。</h1>
+      <p class="sub reveal in">青竹手打ちの一杯、関東三大師の鐘、湧き出す清流。<br>スマホ片手に歩けば、佐野のすべてがフィールドになる。</p>
+      <div class="cta-row reveal in">
+        <a href="#course" class="btn">ポケ旅コースを見る</a>
+        <a href="#join" class="btn ghost">プロジェクトに参加</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="bar"></span></div>
+</section>
+
+<!-- ============ DECLARATION ============ -->
+<section class="declare">
+  <div class="wrap">
+    <span class="eyebrow reveal">Our Declaration</span>
+    <h2 class="reveal d1">人口は減っても、<span class="u">歩く人</span>は増やせる。<br>佐野は、<span class="u">遊びながら巡る町</span>になる。</h2>
+    <p class="reveal d2">シャッターの増えた商店街も、参拝客の波が引いた門前も、自然豊かな郊外も——<br>ポケモンGOという「歩く理由」を重ねれば、見慣れた風景はもう一度、目的地になる。<br>これは、田舎町・佐野をみんなのフィールドに変える挑戦です。</p>
+  </div>
+</section>
+
+<!-- ============ ENJOY (6 icons) ============ -->
+<section class="enjoy pad" id="enjoy">
+  <div class="wrap center">
+    <span class="eyebrow reveal">6 Ways to Enjoy</span>
+    <h2 class="sec-title reveal d1">佐野で、<span class="accent">たのしむ</span>。</h2>
+    <p class="lead reveal d2">歩く・詣でる・食べる・買う・遊ぶ・つどう。<br>ポケモンGOを入口に、佐野の魅力を6つの体験でめぐります。</p>
+    <div class="enjoy-grid">
+      <!-- 1 歩く -->
+      <div class="enjoy-card reveal d1">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4a8 8 0 0 1 8 8c0 6-8 14-8 14s-8-8-8-14a8 8 0 0 1 8-8Z"/><circle cx="24" cy="12" r="3"/><path d="M14 32l-4 12M34 32l4 12M18 38h12"/></svg></div>
+        <span class="en">Walk</span><h3>歩く</h3>
+        <p>市街地に点在するポケストップを巡る周遊マップ。歩数が増えるほど、佐野が好きになる。</p>
+      </div>
+      <!-- 2 詣でる -->
+      <div class="enjoy-card reveal d2">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h36M10 16l2-6h24l2 6M12 16v26M36 16v26M6 42h36M18 42V30h12v12"/></svg></div>
+        <span class="en">Pray</span><h3>詣でる</h3>
+        <p>関東三大師・佐野厄除け大師。歴史ある門前町をゲートやスポットとして再発見。</p>
+      </div>
+      <!-- 3 食べる -->
+      <div class="enjoy-card reveal d3">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22h36c0 9-8 16-18 16S6 31 6 22Z"/><path d="M10 22c0-4 3-6 3-9M18 22c0-4 3-6 3-9M26 22c0-4 3-6 3-9M4 42h40"/></svg></div>
+        <span class="en">Eat</span><h3>食べる</h3>
+        <p>市内200軒超の佐野ラーメン。歩いて空かせたお腹で、青竹手打ちの一杯を。</p>
+      </div>
+      <!-- 4 買う -->
+      <div class="enjoy-card reveal d1">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h28l-3 26H13L10 16Z"/><path d="M17 16a7 7 0 0 1 14 0"/><path d="M20 24v4M28 24v4"/></svg></div>
+        <span class="en">Shop</span><h3>買う</h3>
+        <p>関東最大級のアウトレットから門前の老舗まで。スタンプラリーで巡るお買い物。</p>
+      </div>
+      <!-- 5 遊ぶ -->
+      <div class="enjoy-card reveal d2">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="9"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg></div>
+        <span class="en">Play</span><h3>遊ぶ</h3>
+        <p>7万本のひまわり迷路、いちご狩り、清流の湧水池。自然のフィールドで一日を。</p>
+      </div>
+      <!-- 6 つどう -->
+      <div class="enjoy-card reveal d3">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="18" r="6"/><circle cx="33" cy="20" r="5"/><path d="M6 40c0-7 5-11 11-11s11 4 11 11M28 40c0-5 3-9 8-9s8 4 8 9"/></svg></div>
+        <span class="en">Gather</span><h3>つどう</h3>
+        <p>コミュニティ・デイや地域限定イベント。世代を超えて、人が集まる町へ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY / STATS ============ -->
+<section class="why pad" id="about">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-copy">
+        <span class="eyebrow reveal">Why Pokémon GO?</span>
+        <h2 class="sec-title reveal d1">なぜ、ポケモンGOで<br><span class="accent">地域活性化</span>なのか。</h2>
+        <p class="reveal d2">ポケモンGOは、プレイヤーを「外に歩かせる」ゲーム。だからこそ、観光や地域活性化との相性が抜群です。実際に全国の自治体がリアルイベントや公認の周遊マップでまちおこしに活用し、観光消費という形で大きな経済効果を生み出してきました。</p>
+        <p class="reveal d3">佐野・ポケ旅は、こうした全国の成功事例に学びながら、佐野ならではの「食・歴史・自然」と掛け合わせ、来訪者がしっかりお金を落とし、地元が潤う仕組みづくりを目指します。</p>
+        <p class="src reveal d3">※数値は鳥取県・自治体・各種報道による公表値（イベント時の実績）に基づく参考値です。</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal d1"><div class="num">18<small>億円</small></div><div class="lbl">3日間イベントの推計経済効果</div><div class="place">鳥取砂丘 Safari Zone 2017</div></div>
+        <div class="stat reveal d2"><div class="num">約8.9<small>万人</small></div><div class="lbl">期間中の来場者数</div><div class="place">鳥取砂丘 Safari Zone 2017</div></div>
+        <div class="stat reveal d3"><div class="num">15<small>億円</small></div><div class="lbl">イベント時の経済効果</div><div class="place">横須賀 Safari Zone 2018</div></div>
+        <div class="stat reveal d4"><div class="num">200<small>軒+</small></div><div class="lbl">佐野市内のラーメン店</div><div class="place">来訪者を迎える"店"の力</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSE / 周遊 ============ -->
+<section class="course pad" id="course">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Model Route</span>
+    <h2 class="sec-title reveal d1">半日でめぐる、佐野ポケ旅コース</h2>
+    <p class="lead reveal d2">駅から歩いてポケストップを巡り、門前で詣で、ご当地グルメで締める。<br>はじめての方におすすめの王道半日ルートです。</p>
+    <div class="route">
+      <div class="stop reveal d1">
+        <div class="pin"><span class="no">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M8 21l4-4 4 4M4 9h16"/></svg></div>
+        <h4>佐野駅 START</h4><div class="time">09:30</div>
+        <p>マップを片手に出発。駅前のポケストップでアイテム補給して町へ。</p>
+      </div>
+      <div class="stop reveal d2">
+        <div class="pin"><span class="no">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M5 9l1-4h12l1 4M6 9v11M18 9v11M3 20h18M10 20v-6h4v6"/></svg></div>
+        <h4>佐野厄除け大師</h4><div class="time">10:15</div>
+        <p>関東三大師に参拝。門前にスポットが集まる、ポケ旅の中心地。</p>
+      </div>
+      <div class="stop reveal d3">
+        <div class="pin"><span class="no">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c0-5 4-8 9-8s9 3 9 8M5 12h14M7 12c0 4 2 6 5 6s5-2 5-6"/><path d="M3 20h18"/></svg></div>
+        <h4>清流・弁天池</h4><div class="time">11:30</div>
+        <p>名水の湧く清流スポットへ。水辺ならではのポケモンに出会えるかも。</p>
+      </div>
+      <div class="stop reveal d4">
+        <div class="pin"><span class="no">4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18c0 5-4 8-9 8s-9-3-9-8Z"/><path d="M6 11c0-2 1-3 1-5M11 11c0-2 1-3 1-5M16 11c0-2 1-3 1-5"/></svg></div>
+        <h4>佐野ラーメンで〆</h4><div class="time">12:30</div>
+        <p>歩いて空かせたお腹に青竹手打ちの一杯。GOAL は満腹の笑顔で。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENTS / NEWS ============ -->
+<section class="events pad" id="events">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal">News &amp; Events</span>
+      <h2 class="sec-title reveal d1">お知らせ・イベント情報</h2>
+    </div>
+    <div class="news-list reveal d2">
+      <a class="news-item" href="#join">
+        <span class="date mincho">2026.06.14</span><span class="tag event">イベント</span>
+        <h4>夏の特別企画「サノ・サマー・サファリ」7月の毎週末に開催決定！門前商店街にルアー集中設置</h4><span class="arrow">→</span>
+      </a>
+      <a class="news-item" href="#join">
+        <span class="date mincho">2026.06.01</span><span class="tag info">お知らせ</span>
+        <h4>公認周遊マップ「サノ・ポケ旅マップ」第2版を公開。新たに郊外の自然スポット8か所を追加</h4><span class="arrow">→</span>
+      </a>
+      <a class="news-item" href="#gourmet">
+        <span class="date mincho">2026.05.20</span><span class="tag camp">キャンペーン</span>
+        <h4>「歩いて食べよう」スタンプラリー開始。3店舗達成でオリジナルステッカー＆ラーメン割引券</h4><span class="arrow">→</span>
+      </a>
+      <a class="news-item" href="#events">
+        <span class="date mincho">2026.05.06</span><span class="tag event">イベント</span>
+        <h4>毎月第3土曜は「さのコミュニティ・デイ」。地元ガイドと一緒に町を歩こう（参加無料）</h4><span class="arrow">→</span>
+      </a>
+      <a class="news-item" href="#about">
+        <span class="date mincho">2026.04.12</span><span class="tag info">お知らせ</span>
+        <h4>佐野市・地元商店会・観光協会による「サノ・ポケ旅実行委員会」が発足しました</h4><span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOURMET ============ -->
+<section class="gourmet pad" id="gourmet">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Gourmet &amp; Shops</span>
+    <h2 class="sec-title reveal d1">歩いた先の、<span class="accent">ごほうび</span>。</h2>
+    <p class="lead reveal d2">ポケストップになっている協力店なら、立ち寄るほどおトク。<br>佐野ならではの「食」と「買う」を楽しみましょう。</p>
+    <div class="g-grid">
+      <div class="g-card reveal d1">
+        <div class="ph">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b96b"/><stop offset="1" stop-color="#cf8a3e"/></linearGradient></defs><rect width="400" height="240" fill="url(#rg)"/><ellipse cx="200" cy="150" rx="120" ry="44" fill="#fff7ea"/><ellipse cx="200" cy="146" rx="108" ry="38" fill="#e7c489"/><path d="M120 140q80-30 160 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/><circle cx="170" cy="138" r="10" fill="#b94e3a"/><rect x="225" y="120" width="40" height="6" rx="3" fill="#7a5230"/><rect x="235" y="100" width="6" height="40" rx="3" fill="#7a5230"/><path d="M150 95c10-14 30-14 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></svg>
+          <span class="pk">ポケストップ</span>
+        </div>
+        <div class="body"><h4>佐野ラーメン</h4><p>青竹手打ちの縮れ麺とあっさり醤油。市内200軒以上、食べ比べも楽しい名物。</p></div>
+      </div>
+      <div class="g-card reveal d2">
+        <div class="ph">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf5a47"/><stop offset="1" stop-color="#9e3b2c"/></linearGradient></defs><rect width="400" height="240" fill="url(#tg)"/><rect x="60" y="150" width="280" height="14" fill="#7a2b20"/><rect x="80" y="164" width="20" height="60" fill="#8c3326"/><rect x="300" y="164" width="20" height="60" fill="#8c3326"/><rect x="40" y="120" width="320" height="16" rx="4" fill="#5e2018"/><path d="M70 150l30-26h200l30 26" fill="#b34532"/><rect x="180" y="120" width="40" height="44" fill="#7a2b20"/></svg>
+          <span class="pk">ジム</span>
+        </div>
+        <div class="body"><h4>厄除け大師 門前</h4><p>歴史ある門前町。参拝のあとは老舗の和菓子やお守り巡りでひと休み。</p></div>
+      </div>
+      <div class="g-card reveal d3">
+        <div class="ph">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea3d6"/><stop offset="1" stop-color="#3f72ad"/></linearGradient></defs><rect width="400" height="240" fill="url(#og)"/><rect x="40" y="120" width="90" height="90" fill="#f3ead5"/><rect x="150" y="100" width="100" height="110" fill="#fff7ea"/><rect x="270" y="130" width="90" height="80" fill="#e7dcc2"/><path d="M40 120l45-30 45 30M150 100l50-34 50 34M270 130l45-26 45 26" fill="#d24b3a"/><rect x="180" y="150" width="40" height="60" fill="#b9905a"/><circle cx="85" cy="165" r="10" fill="#9fc3e8"/><circle cx="315" cy="170" r="9" fill="#9fc3e8"/></svg>
+          <span class="pk">ポケストップ</span>
+        </div>
+        <div class="body"><h4>アウトレット＆商店街</h4><p>関東最大級の約180店舗から門前の個人店まで。歩いて買って、佐野で使う。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery pad">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Gallery</span>
+    <h2 class="sec-title reveal d1">#サノポケ旅</h2>
+    <p class="lead reveal d2">歩いて見つけた佐野の景色を、みんなでシェア。<br>あなたの一枚も、佐野の魅力になる。</p>
+    <div class="ig-grid">
+      <div class="ig reveal d1"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#3f5a4c"/><path d="M0 140L60 100l50 30 90-60v90H0z" fill="#27412f"/><circle cx="150" cy="60" r="28" fill="#e0b65a" opacity=".8"/></svg><div class="ov"><span>朝もやの山あい</span></div></div>
+      <div class="ig reveal d2"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#cf8a3e"/><ellipse cx="100" cy="120" rx="70" ry="30" fill="#fff7ea"/><circle cx="85" cy="112" r="8" fill="#b94e3a"/><rect x="120" y="96" width="30" height="5" rx="2" fill="#7a5230"/></svg><div class="ov"><span>名物・佐野ラーメン</span></div></div>
+      <div class="ig reveal d3"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#9e3b2c"/><rect x="20" y="60" width="160" height="10" fill="#5e2018"/><path d="M35 60l25-22h80l25 22" fill="#b34532"/><rect x="88" y="70" width="24" height="80" fill="#7a2b20"/></svg><div class="ov"><span>厄除け大師の門前</span></div></div>
+      <div class="ig reveal d4"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#3f72ad"/><path d="M0 130q50-20 100 0t100 0v70H0z" fill="#2c558a"/><circle cx="60" cy="70" r="6" fill="#cfe3f6"/><circle cx="140" cy="55" r="8" fill="#cfe3f6"/></svg><div class="ov"><span>清流と湧水池</span></div></div>
+      <div class="ig reveal d1"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#e0b65a"/><g fill="#5a4632"><circle cx="60" cy="80" r="14"/><circle cx="110" cy="70" r="14"/><circle cx="150" cy="95" r="14"/><circle cx="80" cy="120" r="14"/><circle cx="130" cy="125" r="14"/></g><circle cx="60" cy="80" r="6" fill="#fff3d0"/><circle cx="110" cy="70" r="6" fill="#fff3d0"/></svg><div class="ov"><span>ひまわり迷路</span></div></div>
+      <div class="ig reveal d2"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#27412f"/><circle cx="100" cy="100" r="40" fill="none" stroke="#e0b65a" stroke-width="3"/><circle cx="100" cy="100" r="18" fill="#d24b3a"/><circle cx="100" cy="100" r="6" fill="#faf6ec"/><path d="M60 100h80" stroke="#e0b65a" stroke-width="3"/></svg><div class="ov"><span>レアモンスター出現！</span></div></div>
+      <div class="ig reveal d3"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#6ea3d6"/><rect x="40" y="90" width="50" height="80" fill="#f3ead5"/><rect x="110" y="70" width="55" height="100" fill="#fff7ea"/><path d="M40 90l25-20 25 20M110 70l27-22 28 22" fill="#d24b3a"/></svg><div class="ov"><span>レトロな商店街</span></div></div>
+      <div class="ig reveal d4"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#4f8366"/><g fill="#27412f"><circle cx="70" cy="90" r="22"/><circle cx="120" cy="100" r="18"/></g><path d="M50 150c0-20 14-30 30-30M104 150c0-14 9-22 22-22" stroke="#27412f" stroke-width="10" fill="none"/></svg><div class="ov"><span>みんなでコミュデイ</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACCESS ============ -->
+<section class="access pad" id="access">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal">Access</span>
+      <h2 class="sec-title reveal d1">佐野へのアクセス</h2>
+      <p class="lead reveal d2">東京から約1時間。日帰りでも、ふらりと歩きに行ける距離です。</p>
+    </div>
+    <div class="access-grid">
+      <div class="access-info">
+        <div class="ainfo reveal d1"><div class="ai-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="2"/><path d="M5 11h14M8 20l3-4M16 20l-3-4M9 7h6"/></svg></div><div><h4>電車で</h4><p>JR両毛線・東武佐野線「佐野駅」下車。浅草駅から東武線で約70分、新宿から湘南新宿ライン＋両毛線で約90分。</p></div></div>
+        <div class="ainfo reveal d2"><div class="ai-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l2-6h10l2 6M4 13h16v5H4zM7 18v2M17 18v2"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg></div><div><h4>車で</h4><p>東北自動車道「佐野藤岡IC」または「佐野SAスマートIC」より約10〜15分。各スポットに駐車場あり。</p></div></div>
+        <div class="ainfo reveal d3"><div class="ai-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><h4>歩いて巡る</h4><p>佐野駅〜厄除け大師は徒歩圏内。郊外スポットはレンタサイクルや車での移動がおすすめです。</p></div></div>
+      </div>
+      <div class="map-ph reveal d2" aria-label="佐野市エリアマップ">
+        <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="400" fill="#e3ecdf"/>
+          <g stroke="#c3d3bd" stroke-width="2" fill="none"><path d="M0 90h500M0 190h500M0 290h500M120 0v400M280 0v400M400 0v400"/></g>
+          <path d="M-20 230q160-40 280 10t260-20" stroke="#9fc3e8" stroke-width="14" fill="none" opacity=".7"/>
+          <path d="M60 0q40 200 0 400" stroke="#cbb893" stroke-width="8" fill="none" opacity=".6"/>
+          <path d="M0 150q250 60 500 -10" stroke="#d8a93f" stroke-width="6" fill="none" opacity=".5"/>
+          <!-- pins -->
+          <g><circle cx="200" cy="210" r="9" fill="#d24b3a"/><path d="M200 210v18" stroke="#d24b3a" stroke-width="3"/><text x="200" y="200" font-size="13" fill="#1d3a2c" text-anchor="middle" font-family="serif">佐野駅</text></g>
+          <g><circle cx="300" cy="150" r="9" fill="#c9912f"/><path d="M300 150v18" stroke="#c9912f" stroke-width="3"/><text x="300" y="140" font-size="13" fill="#1d3a2c" text-anchor="middle" font-family="serif">厄除け大師</text></g>
+          <g><circle cx="120" cy="290" r="9" fill="#2b7fd6"/><path d="M120 290v18" stroke="#2b7fd6" stroke-width="3"/><text x="120" y="280" font-size="13" fill="#1d3a2c" text-anchor="middle" font-family="serif">清流・弁天池</text></g>
+          <g><circle cx="380" cy="300" r="9" fill="#4f8366"/><path d="M380 300v18" stroke="#4f8366" stroke-width="3"/><text x="380" y="290" font-size="13" fill="#1d3a2c" text-anchor="middle" font-family="serif">アグリタウン</text></g>
+          <text x="250" y="385" font-size="11" fill="#8a9484" text-anchor="middle" letter-spacing="3">SANO AREA MAP（イメージ）</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" id="join">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39506e"/><stop offset="1" stop-color="#7a6a8e"/></linearGradient></defs>
+      <rect width="1440" height="600" fill="url(#fsky)"/>
+      <circle cx="1150" cy="160" r="60" fill="#fdf0c8" opacity=".9"/>
+      <g fill="#fff" opacity=".6"><circle cx="200" cy="120" r="2"/><circle cx="420" cy="80" r="1.5"/><circle cx="700" cy="140" r="2"/><circle cx="980" cy="90" r="1.5"/><circle cx="320" cy="200" r="1.5"/><circle cx="600" cy="60" r="1.5"/></g>
+      <path d="M0 360 L240 280 L480 360 L720 270 L960 360 L1200 290 L1440 360 V600 H0Z" fill="#2c4636"/>
+      <path d="M0 440 Q360 380 720 430 T1440 420 V600 H0Z" fill="#1d3a2c"/>
+    </svg>
+  </div>
+  <div class="veil"></div>
+  <div class="wrap">
+    <h2>さあ、スマホを持って。<br><span class="y">佐野</span>を歩きに行こう。</h2>
+    <p>個人も、お店も、地域団体も。あなたの「歩く」が、田舎町を元気にします。<br>公式アカウントをフォローして、最新のポケ旅情報を受け取ってください。</p>
+    <div class="cta-row">
+      <a href="#" class="btn big gold">公式SNSをフォロー</a>
+      <a href="#course" class="btn big ghost">周遊マップを入手</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="#faf6ec" stroke="#16271e" stroke-width="3"/>
+            <path d="M3 32h58" stroke="#16271e" stroke-width="3"/>
+            <path d="M3 32a29 29 0 0 1 58 0H3z" fill="#d24b3a"/>
+            <circle cx="32" cy="32" r="9" fill="#faf6ec" stroke="#16271e" stroke-width="3"/>
+            <circle cx="32" cy="32" r="3.4" fill="#16271e"/>
+          </svg>
+          <span class="txt"><b>サノ・ポケ旅</b><span>SANO POKÉ TABI</span></span>
+        </a>
+        <p>ポケモンGOを活用して、栃木県佐野市の地域活性化を目指す市民・事業者・行政の協働プロジェクトです。</p>
+      </div>
+      <div class="foot-col">
+        <h5>めぐる</h5>
+        <a href="#enjoy">たのしむ6つの体験</a>
+        <a href="#course">ポケ旅モデルコース</a>
+        <a href="#gourmet">グルメ＆協力店</a>
+        <a href="#access">アクセス</a>
+      </div>
+      <div class="foot-col">
+        <h5>プロジェクト</h5>
+        <a href="#about">私たちについて</a>
+        <a href="#events">お知らせ・イベント</a>
+        <a href="#join">参加・協力する</a>
+        <a href="#join">お問い合わせ</a>
+      </div>
+      <div class="foot-col">
+        <h5>フォロー</h5>
+        <a href="#">X (旧Twitter)</a>
+        <a href="#">Instagram</a>
+        <a href="#">LINE公式</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 サノ・ポケ旅実行委員会 / SANO POKÉ TABI</span>
+      <span>プライバシーポリシー ・ 利用規約</span>
+    </div>
+    <p class="foot-note">※本サイトはポケモンGOを活用した地域活性化のコンセプトLPです。「Pokémon GO」「ポケモン」はNiantic, Inc. および株式会社ポケモンの商標・登録商標であり、本プロジェクトは権利者とは独立した地域活性化の企画提案です。掲載の経済効果等の数値は、鳥取県・各自治体および各種報道で公表されたイベント時の実績・推計に基づく参考値です。</p>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile nav
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('navMain');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); toggle.classList.remove('open');
+  }));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
